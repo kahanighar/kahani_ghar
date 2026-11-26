@@ -242,7 +242,7 @@ async function loadAdminQueue() {
 
   const { data, error } = await supabase
     .from('submissions')
-    .select('id,content_type,title,body,lang,is_anonymous,created_at')
+    .select('id,content_type,title,.select('id,content_type,title,body,language,is_anonymous,created_at'),created_at')
     .eq('status', 'pending')
     .order('created_at', { ascending: true });
 

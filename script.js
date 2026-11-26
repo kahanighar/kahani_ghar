@@ -2,7 +2,7 @@ import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js
 
 // Browser-safe Supabase credentials. Never put a service_role/secret key here.
 const SUPABASE_URL = 'https://jmpuyzqrweysqrauribz.supabase.co';
-const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_tYVf9XdPSCpsD6_T_CzrnwQ_JZQbEtTe';
+const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_tYVf9XdPSCpsD6T_CzrnwQ_JZQbEtTe';
 const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
 
 const $ = (id) => document.getElementById(id);

@@ -180,7 +180,7 @@ $('submissionForm').addEventListener('submit', async (event) => {
     content_type: contentType,
     title: $('storyTitle').value.trim(),
     body: $('storyBody').value.trim(),
-    lang: $('storyLang').value,
+    language: $('storyLang').value,
     is_anonymous: contentType === 'confession' && $('anonymousCheck').checked,
     status: 'pending'
   };
@@ -242,7 +242,7 @@ async function loadAdminQueue() {
 
   const { data, error } = await supabase
     .from('submissions')
-    .select('id,content_type,title,.select('id,content_type,title,body,language,is_anonymous,created_at'),created_at')
+    .select('id,content_type,title,body,language,is_anonymous,created_at')
     .eq('status', 'pending')
     .order('created_at', { ascending: true });
 

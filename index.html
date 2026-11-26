@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#6b3f2a">
+  <meta name="description" content="Discover and share free stories, novels and real-life experiences in Urdu, Roman Urdu, Hindi and English.">
+  <title>Kahani Ghar — Free Stories for Everyone</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#"><span class="brand-mark">ک</span><span>Kahani Ghar</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#stories">Stories</a><a href="#categories">Categories</a><a href="#about">About</a>
+    </nav>
+    <div class="header-actions" id="headerActions">
+      <button class="btn btn-light" id="loginBtn" type="button">Log in</button>
+      <button class="btn btn-primary" id="joinBtn" type="button">Join free</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">A home for every story</p>
+        <h1>Read a little.<br><em>Feel a lot.</em></h1>
+        <p class="hero-text">Discover stories, novels and real-life experiences in Urdu, Roman Urdu, Hindi and English — all free to read.</p>
+        <a class="btn btn-primary hero-btn" href="#stories">Explore stories</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="book book-back"></div>
+        <div class="book book-front"><span>ہر کہانی<br>اہم ہے</span><small>KAHANI GHAR</small></div>
+        <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div>
+      </div>
+    </section>
+
+    <section class="section" id="categories">
+      <div class="section-heading"><div><p class="eyebrow">Find your next read</p><h2>Explore categories</h2></div></div>
+      <div class="category-grid">
+        <a class="category" href="#stories"><span>♡</span><strong>Romance</strong><small>Love and relationships</small></a>
+        <a class="category" href="#stories"><span>☾</span><strong>Horror &amp; Mystery</strong><small>Stories that keep you guessing</small></a>
+        <a class="category" href="#stories"><span>✦</span><strong>Life Stories</strong><small>Aap Beeti and real experiences</small></a>
+        <a class="category" href="#stories"><span>❋</span><strong>Inspirational</strong><small>Thoughts that stay with you</small></a>
+      </div>
+    </section>
+
+    <section class="section stories-section" id="stories">
+      <div class="section-heading">
+        <div><p class="eyebrow">A world of words</p><h2>Stories to discover</h2></div>
+        <span class="free-note">Always free to read</span>
+      </div>
+      <div id="storyList" class="story-grid" aria-live="polite">
+        <div class="empty-state"><div class="empty-icon">✎</div><h3>Loading stories…</h3><p>Please wait while we bring you the latest approved stories.</p></div>
+      </div>
+    </section>
+
+    <section class="writer-banner" id="about">
+      <div><p class="eyebrow">Your words belong here</p><h2>Have a story to tell?</h2><p>Join Kahani Ghar and share your writing with readers. Every submission is reviewed before publishing.</p></div>
+      <button class="btn btn-dark" id="writeBtn2" type="button">Start writing</button>
+    </section>
+
+    <section class="section account-area hidden" id="accountArea">
+      <div class="section-heading">
+        <div><p class="eyebrow">Your account</p><h2 id="welcomeHeading">Welcome</h2></div>
+        <button class="btn btn-light" id="logoutBtn" type="button">Log out</button>
+      </div>
+      <div class="account-actions">
+        <button class="btn btn-primary" id="accountWriteBtn" type="button">Submit a story</button>
+        <button class="btn btn-light hidden" id="adminBtn" type="button">Admin review</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#"><span class="brand-mark">ک</span><span>Kahani Ghar</span></a>
+    <p>Stories are free. Every voice matters.</p>
+    <small>© <span id="year"></span> Kahani Ghar</small>
+  </footer>
+
+  <dialog id="authDialog" class="site-dialog">
+    <button class="dialog-close" data-close="authDialog" aria-label="Close" type="button">×</button>
+    <p class="eyebrow" id="authEyebrow">Welcome back</p><h2 id="authTitle">Log in to Kahani Ghar</h2>
+    <form id="authForm">
+      <label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" required>
+      <label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="6" required>
+      <div id="authNameWrap" class="hidden"><label for="authName">Your name</label><input id="authName" type="text" autocomplete="name"></div>
+      <p class="form-message" id="authMessage" aria-live="polite"></p>
+      <button class="btn btn-primary full-width" id="authSubmit" type="submit">Log in</button>
+    </form>
+    <div class="dialog-links">
+      <button type="button" class="text-button" id="forgotBtn">Forgot password?</button>
+      <button type="button" class="text-button" id="switchAuthBtn">Create a free account</button>
+    </div>
+  </dialog>
+
+  <dialog id="writerDialog" class="site-dialog wide-dialog">
+    <button class="dialog-close" data-close="writerDialog" aria-label="Close" type="button">×</button>
+    <p class="eyebrow">Share your voice</p><h2>Submit your writing</h2>
+    <form id="submissionForm">
+      <label for="contentType">Submission type</label>
+      <select id="contentType" required>
+        <option value="story">Story / Novel</option><option value="aap_beeti">Aap Beeti</option><option value="confession">Confession</option>
+      </select>
+      <label for="storyTitle">Title</label><input id="storyTitle" maxlength="180" required>
+      <label for="storyLang">Language</label>
+      <select id="storyLang" required>
+        <option value="ur">Urdu</option><option value="roman_urdu">Roman Urdu</option><option value="hi">Hindi</option><option value="en">English</option>
+      </select>
+      <label for="storyBody">Your writing</label><textarea id="storyBody" rows="9" minlength="30" required></textarea>
+      <label class="check-label"><input type="checkbox" id="anonymousCheck"> Submit anonymously (for confessions)</label>
+      <p class="form-message" id="submissionMessage" aria-live="polite"></p>
+      <button class="btn btn-primary full-width" type="submit" id="submissionSubmit">Send for admin approval</button>
+    </form>
+  </dialog>
+
+  <dialog id="adminDialog" class="site-dialog wide-dialog">
+    <button class="dialog-close" data-close="adminDialog" aria-label="Close" type="button">×</button>
+    <p class="eyebrow">Admin workspace</p><h2>Submission review</h2>
+    <div id="adminList"><p>Loading submissions…</p></div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

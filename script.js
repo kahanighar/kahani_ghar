@@ -258,7 +258,7 @@ async function loadAdminQueue() {
   $('adminList').innerHTML = data.map((item) => `
     <article class="admin-item">
       <div class="admin-copy">
-        <p class="eyebrow">${escapeHtml(item.content_type)} · ${escapeHtml(item.lang || '')}</p>
+        <p class="eyebrow">${escapeHtml(item.content_type)} · ${escapeHtml(escapeHtml(item.language || '') || '')}</p>
         <h3>${escapeHtml(item.title || 'Untitled')}</h3>
         <p>${escapeHtml(item.body || '')}</p>
         <small>${item.is_anonymous ? 'Anonymous submission' : 'Named submission'} · ${item.created_at ? escapeHtml(new Date(item.created_at).toLocaleString()) : ''}</small>

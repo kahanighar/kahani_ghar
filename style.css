@@ -40,3 +40,10 @@
 .toast.show{opacity:1;transform:translateY(0)}
 .toast.error{background:#8e3028}
 @media(max-width:760px){.story-grid{grid-template-columns:1fr}.admin-item{flex-direction:column}.admin-controls{flex-wrap:wrap}.site-dialog{padding:27px 22px}.signed-in-label{display:none}}
+
+/* PWA install prompt */
+.install-app-prompt{margin:18px max(8vw,24px);padding:18px 22px;background:#fffdf9;border:1px solid var(--line);border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.install-app-prompt[hidden]{display:none}
+.install-app-prompt strong{font-size:15px;color:var(--brown)}
+.install-app-prompt p{margin:5px 0 0;color:var(--muted);font-size:12px;line-height:1.5}
+@media(max-width:520px){.install-app-prompt{margin:16px 20px;align-items:flex-start;flex-direction:column}}

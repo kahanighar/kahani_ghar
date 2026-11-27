@@ -307,3 +307,38 @@ supabase.auth.onAuthStateChange((event) => {
   }
 });
 await refreshSession();
+
+
+/* Kahani Ghar PWA: install prompt and service worker */
+let deferredInstallPrompt = null;
+const installPromptBox = $('installPrompt');
+const installAppButton = $('installAppBtn');
+
+window.addEventListener('beforeinstallprompt', (event) => {
+  event.preventDefault();
+  deferredInstallPrompt = event;
+  if (installPromptBox) installPromptBox.hidden = false;
+});
+
+installAppButton?.addEventListener('click', async () => {
+  if (!deferredInstallPrompt) {
+    toast('Chrome menu (⋮) se "Install app" ya "Add to Home screen" select karein.');
+    return;
+  }
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  if (installPromptBox) installPromptBox.hidden = true;
+});
+
+window.addEventListener('appinstalled', () => {
+  if (installPromptBox) installPromptBox.hidden = true;
+  toast('Kahani Ghar app installed. Welcome!');
+});
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js')
+      .catch((error) => console.warn('App offline setup could not start:', error));
+  });
+}
